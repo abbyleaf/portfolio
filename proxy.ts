@@ -51,6 +51,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the built CSS, JS and fonts the page itself needs, and the favicons.
-  matcher: ["/((?!_next/static|icons/).*)"],
+  // Everything except the built CSS, JS and fonts the page itself needs, the favicons, and
+  // Vercel's analytics script and beacon (/_vercel/insights), which coming-soon mode would
+  // otherwise rewrite.
+  matcher: ["/((?!_next/static|icons/|_vercel/).*)"],
 };
