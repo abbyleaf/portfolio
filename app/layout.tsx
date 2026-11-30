@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter, Space_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { Contentsquare } from "@/components/Contentsquare";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Vercel Web Analytics: page views and unique visitors, without cookies. It only
             records on Vercel deployments; the dashboard shows each environment apart. */}
         <Analytics />
+        {/* Contentsquare: heatmaps and session replay (components/Contentsquare.tsx). */}
+        <Contentsquare />
       </body>
     </html>
   );

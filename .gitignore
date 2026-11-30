@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local stand-in for the job tracker database
 .tracker-data.json
+
+# Contentsquare verify reports
+.cs-wizard/
