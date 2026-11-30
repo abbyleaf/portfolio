@@ -43,7 +43,7 @@ export function ProjectCard({ study, media }: ProjectCardProps) {
         {/* The whole card opens the case study (see ClickableCard), and its text stays
             selectable. This is the real link for keyboards and screen readers. */}
         {study.comingSoon ? (
-          <p className="font-sans text-label-link-lg text-text-disabled">
+          <p className="font-sans text-label-link-lg text-text-sub-headers">
             Coming soon
           </p>
         ) : (

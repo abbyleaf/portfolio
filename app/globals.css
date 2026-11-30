@@ -38,6 +38,7 @@
   --color-red-200: #f2d0d1;
   --color-red-300: #eaa4a6;
   --color-red-400: #dd7e81;
+  --color-red-500: #c95e62;
   --color-red-600: #a8484b;
   --color-red-37: #7e3f3f;
   --color-grey-93-2: #fedcde;
@@ -64,12 +65,14 @@
   --color-text-primary: var(--color-grey-900);
   --color-text-body: var(--color-grey-800);
   --color-text-muted: #63615a;
+  /* Disabled controls only (the lightbox's disabled arrows): 3.6:1, which WCAG allows for
+     inactive UI. Never use it for text people need to read, such as "Coming soon". */
+  --color-text-disabled: #85837c;
   /* Split by background for AA on small text. grey-44 is grey/400 in Figma: 4.5:1 on
      surface-primary but only 4.1:1 on surface-canvas, so grey text on a canvas (beige) panel
      uses text-sub-headers-on-canvas, grey/500 (4.6:1). */
   --color-text-sub-headers: var(--color-grey-44);
   --color-text-sub-headers-on-canvas: var(--color-grey-500);
-  --color-text-disabled: #85837c;
   --color-text-on-inverted: #f0ebe5;
   --color-text-accent-warm: #5f3031;
   /* azure-55 is 4.7:1 on surface-primary but 4.2:1 on surface-canvas, so keep it

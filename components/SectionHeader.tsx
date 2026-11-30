@@ -30,7 +30,7 @@ export function SectionHeader({
             tone === "warm"
               ? "text-text-accent-warm"
               : tone === "pink"
-                ? "text-red-400"
+                ? "text-red-500" /* red-400 is under 3:1; red-500 is 3.4:1 on canvas */
                 : "text-text-accent-cool"
           }`}
         >
