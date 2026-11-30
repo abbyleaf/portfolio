@@ -25,6 +25,7 @@
   --color-grey-800: #3a3833;
   --color-grey-100: #dad4cd;
   --color-grey-44: #74726c;
+  --color-grey-500: #6b6963;
   --color-grey-10: #1b1a17;
   --color-azure-55: #2e66ed;
   --color-blue-600: #174dcf;
@@ -63,7 +64,11 @@
   --color-text-primary: var(--color-grey-900);
   --color-text-body: var(--color-grey-800);
   --color-text-muted: #63615a;
-  --color-text-sub-headers: #85837c;
+  /* Split by background for AA on small text. grey-44 is grey/400 in Figma: 4.5:1 on
+     surface-primary but only 4.1:1 on surface-canvas, so grey text on a canvas (beige) panel
+     uses text-sub-headers-on-canvas, grey/500 (4.6:1). */
+  --color-text-sub-headers: var(--color-grey-44);
+  --color-text-sub-headers-on-canvas: var(--color-grey-500);
   --color-text-disabled: #85837c;
   --color-text-on-inverted: #f0ebe5;
   --color-text-accent-warm: #5f3031;

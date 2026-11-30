@@ -198,7 +198,7 @@ type VideoFigureProps = {
 export function VideoFigure({ video, alt, size, label }: VideoFigureProps) {
   return (
     <figure className="group/clip relative flex h-item-600 min-w-0 flex-col border-(length:--stroke-hairline) border-border-canvas-subtle bg-surface-canvas">
-      <figcaption className="px-item-20 py-item-20 font-mono text-mono-l uppercase text-text-sub-headers">
+      <figcaption className="px-item-20 py-item-20 font-mono text-mono-l uppercase text-text-sub-headers-on-canvas">
         {label}
       </figcaption>
       <div className="flex min-h-0 w-full max-w-item-320 flex-1 justify-center self-center">
@@ -279,7 +279,7 @@ export function ImageFigure({
     >
       {label !== undefined && (
         <figcaption
-          className={`${compact ? "p-item-16" : "p-item-20"} font-mono text-mono-l uppercase ${tone ? panelTone[tone].label : selected ? "text-text-accent-cool" : "text-text-sub-headers"}`}
+          className={`${compact ? "p-item-16" : "p-item-20"} font-mono text-mono-l uppercase ${tone ? panelTone[tone].label : selected ? "text-text-accent-cool" : "text-text-sub-headers-on-canvas"}`}
         >
           {label}
         </figcaption>
@@ -354,10 +354,10 @@ export function VideoPanel({
       {captions ? (
         <TimedCaption
           steps={captions}
-          className={`${compact ? "p-item-16" : "p-item-20"} font-mono text-mono-l uppercase ${tone ? panelTone[tone].label : "text-text-sub-headers"}`}
+          className={`${compact ? "p-item-16" : "p-item-20"} font-mono text-mono-l uppercase ${tone ? panelTone[tone].label : "text-text-sub-headers-on-canvas"}`}
         />
       ) : (
-        <figcaption className={`${compact ? "p-item-16" : "p-item-20"} font-mono text-mono-l uppercase ${tone ? panelTone[tone].label : "text-text-sub-headers"}`}>
+        <figcaption className={`${compact ? "p-item-16" : "p-item-20"} font-mono text-mono-l uppercase ${tone ? panelTone[tone].label : "text-text-sub-headers-on-canvas"}`}>
           {label}
         </figcaption>
       )}
