@@ -64,7 +64,10 @@ export function CountUp({ value }: { value: string }) {
   }, [value]);
 
   return (
-    <span className="relative inline-block tabular-nums" aria-label={value}>
+    <span className="relative inline-block tabular-nums">
+      {/* What screen readers read: the finished value as real text, since a plain span cannot
+          carry aria-label. The two copies below are only for the eye. */}
+      <span className="sr-only">{value}</span>
       <span aria-hidden="true" className="invisible">
         {value}
       </span>
