@@ -35,7 +35,7 @@ export function CaseStudyHero({
           {meta.number && (
             <p
               aria-hidden="true"
-              className="flex-1 whitespace-nowrap font-heading font-wonk text-display-case italic text-trim-cap text-outline opacity-45 max-toc:text-display-case-tablet max-md:text-display-case-mobile"
+              className="flex-1 whitespace-nowrap font-heading font-wonk text-display-case italic text-trim-cap text-outline opacity-50 max-toc:text-display-case-tablet max-md:text-display-case-mobile"
             >
               case {meta.number}
             </p>
