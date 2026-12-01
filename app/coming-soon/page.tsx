@@ -3,6 +3,7 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Ruler } from "@/components/Ruler";
 import { SiteFooter } from "@/components/SiteFooter";
+import { currentYear, currentYearShort } from "@/lib/year";
 import { Star } from "@/components/Star";
 
 export const metadata: Metadata = {
@@ -15,10 +16,11 @@ export const metadata: Metadata = {
  * Shown on abigailyeap.com while the portfolio is being finished (see proxy.ts).
  * It uses no images, so nothing unfinished is exposed.
  */
-export default function ComingSoon() {
+export default async function ComingSoon() {
+  const [year, yy] = await Promise.all([currentYear(), currentYearShort()]);
   return (
     <div className="flex min-h-dvh flex-col bg-surface-primary">
-      <Ruler edge="top" left="Abi / COMING SOON" right="Folio/26" star jump={false} />
+      <Ruler edge="top" left="Abi / COMING SOON" right={`Folio/${yy}`} star jump={false} />
       <main className="flex flex-1 items-center px-item-120 py-item-80 max-xl:px-item-40 max-md:px-item-24 max-md:py-item-48">
         <div className="mx-auto grid w-full max-w-width-1200 grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-center gap-item-56 max-lg:grid-cols-1 max-lg:gap-item-48">
           <div className="flex flex-col gap-item-40">
@@ -84,7 +86,7 @@ export default function ComingSoon() {
           </aside>
         </div>
       </main>
-      <Ruler edge="bottom" left="COMING SOON / END" right="EST. 2026" jump={false} />
+      <Ruler edge="bottom" left="COMING SOON / END" right={`EST. ${year}`} jump={false} />
       <SiteFooter comingSoon />
     </div>
   );
