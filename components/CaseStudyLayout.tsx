@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { workStudies } from "@/content/work";
 import { isCaseStudyVisible, type CaseStudyMeta } from "@/lib/case-studies";
+import { currentYear, currentYearShort } from "@/lib/year";
 import { CaseStudyHeader } from "./CaseStudyHeader";
 import { CaseStudyHero } from "./CaseStudyHero";
 import { CaseStudyNext } from "./CaseStudyNext";
@@ -35,6 +36,7 @@ export async function CaseStudyLayout({
   const index = visible.findIndex((study) => study.slug === slug);
   const next =
     visible.length > 1 ? visible[(index + 1) % visible.length] : undefined;
+  const [year, yy] = await Promise.all([currentYear(), currentYearShort()]);
 
   return (
     <div className="flex flex-1 flex-col bg-surface-primary">
@@ -46,7 +48,7 @@ export async function CaseStudyLayout({
         <Ruler
           edge="top"
           left={`§${meta.number ?? "00"} / CASE STUDY`}
-          right="Folio/26"
+          right={`Folio/${yy}`}
           star
         />
       </StickyTop>
@@ -62,7 +64,7 @@ export async function CaseStudyLayout({
           {children}
         </div>
       </main>
-      <Ruler edge="bottom" left="CASE / END" right="EST. 2026" jump={false} />
+      <Ruler edge="bottom" left="CASE / END" right={`EST. ${year}`} jump={false} />
       {next && <CaseStudyNext study={next} available />}
       <SiteFooter />
     </div>

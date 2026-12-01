@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { caseStudies, footerLinks } from "@/content/home";
 import { isCaseStudyVisible } from "@/lib/case-studies";
+import { currentYear } from "@/lib/year";
 import { WalkingAbi } from "./WalkingAbi";
 
 const labelClass =
@@ -11,6 +12,7 @@ export async function SiteFooter({ comingSoon }: { comingSoon?: boolean } = {}) 
   const visible = await Promise.all(
     caseStudies.map((study) => isCaseStudyVisible(study.slug)),
   );
+  const year = await currentYear();
   return (
     <footer id="contact" data-ruler-section="Contact" className="flex flex-col items-center gap-item-m overflow-x-clip bg-surface-primary px-item-64 max-xl:px-item-40 max-md:px-item-24 pb-item-m pt-item-56">
       <div className="grid min-h-item-117_4 w-full max-w-width-1400 grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] gap-item-40 max-md:grid-cols-1">
@@ -75,7 +77,7 @@ export async function SiteFooter({ comingSoon }: { comingSoon?: boolean } = {}) 
           follow the labels marked data-abi-stop. */}
       <WalkingAbi />
       <div className="-mt-item-m flex w-full max-w-width-1400 justify-between gap-item-8 border-t-(length:--stroke-hairline) border-grey-10/10 pt-item-33 font-sans text-label-caption uppercase text-text-sub-headers max-md:flex-col">
-        <p>© Copyright 2026 Abigail Yeap · Singapore</p>
+        <p>© Copyright {year} Abigail Yeap · Singapore</p>
         {/* A nudge to click Abi, who walks on this row's top line. */}
         <p>
           <span className="max-md:hidden">Catch me with a click ✳</span>
