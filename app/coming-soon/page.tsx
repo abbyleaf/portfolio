@@ -60,7 +60,7 @@ export default async function ComingSoon() {
           >
             <div className="rotate-(--rotate-tilt-right) border-(length:--stroke-sticker) border-border-strong bg-surface-accent-warm p-item-24 shadow-sticker">
               <p className="font-mono text-mono-m uppercase text-text-accent-warm">
-                № 00 · 2026
+                № 00 · {year}
               </p>
               <p className="mt-item-16 font-heading font-wonk text-heading-fraunces-xl text-text-accent-warm">
                 Case studies are still in the studio.

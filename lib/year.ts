@@ -1,7 +1,8 @@
 import { cacheLife } from "next/cache";
 
 /**
- * The current year, for the footer copyright and the "Folio/26" and "EST. 2026" ruler labels.
+ * The current year, for the footer copyright, the "Folio/26" and "EST. 2026" ruler labels, the
+ * coming-soon "№ 00 · 2026" sticker and the job tracker's "Job hunt / 2026".
  * The year is Singapore's (Vercel's servers run on UTC, 8 hours behind). Cached, because
  * cacheComponents forbids a bare `new Date()` in a prerender, and refreshed hourly, so the labels
  * roll over within about an hour of midnight on 1 January. Every other year is fixed text.
