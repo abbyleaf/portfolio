@@ -2,13 +2,18 @@ import { cacheLife } from "next/cache";
 
 /**
  * The current year, for the footer copyright and the "Folio/26" and "EST. 2026" ruler labels.
- * Cached (cacheComponents forbids a bare `new Date()` in a prerender) and refreshed daily, so
- * the labels roll over within a day of New Year. Everything else that shows a year is fixed text.
+ * The year is Singapore's (Vercel's servers run on UTC, 8 hours behind). Cached, because
+ * cacheComponents forbids a bare `new Date()` in a prerender, and refreshed hourly, so the labels
+ * roll over within about an hour of midnight on 1 January. Every other year is fixed text.
  */
 export async function currentYear(): Promise<number> {
   "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
+  cacheLife("hours");
+  const year = new Intl.DateTimeFormat("en-SG", {
+    timeZone: "Asia/Singapore",
+    year: "numeric",
+  }).format(new Date());
+  return Number(year);
 }
 
 /** The year's last two digits, as in "Folio/26". */
