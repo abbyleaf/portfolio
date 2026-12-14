@@ -3,12 +3,10 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { injectContentsquareScript } from "@contentsquare/tag-sdk";
+import { isPrivatePath } from "@/lib/private-paths";
 
 /** Contentsquare project tag (the hashed project ID, not a secret). */
 const TAG_ID = "94c3a389a6472";
-
-/** Private pages that must never be recorded (session replay would capture their contents). */
-const PRIVATE = ["/jobtracker"];
 
 /**
  * Loads the Contentsquare tag once, in the browser only. Rendered from the root layout. It does not
@@ -16,7 +14,7 @@ const PRIVATE = ["/jobtracker"];
  */
 export function Contentsquare() {
   const pathname = usePathname();
-  const isPrivate = PRIVATE.some((path) => pathname.startsWith(path));
+  const isPrivate = isPrivatePath(pathname);
 
   useEffect(() => {
     if (isPrivate) return;
