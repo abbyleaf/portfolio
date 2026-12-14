@@ -65,8 +65,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Analytics />
         {/* Contentsquare: heatmaps and session replay (components/Contentsquare.tsx). */}
         <Contentsquare />
-        {/* Google Tag Manager (components/GoogleTagManager.tsx). */}
-        <GoogleTagManager />
+        {/* Google Tag Manager (components/GoogleTagManager.tsx), on the live site only, so visits
+            to localhost, test and staging don't end up in its data. */}
+        {process.env.VERCEL_ENV === "production" && <GoogleTagManager />}
       </body>
     </html>
   );
