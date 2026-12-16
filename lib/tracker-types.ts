@@ -2,6 +2,9 @@
 
 export type Status = "applied" | "interviewing" | "offer" | "rejected";
 
+/** Which version of the resume went out with an application. */
+export type Resume = "ats" | "designed";
+
 export type Application = {
   id: string;
   company: string;
@@ -10,11 +13,14 @@ export type Application = {
   date: string;
   contact: string;
   status: Status;
+  /** Missing on roles saved without one. */
+  resume?: Resume;
   /** yyyy-mm-dd of the last status change or logged follow-up. */
   updated: string;
 };
 
 export const STATUSES: Status[] = ["applied", "interviewing", "offer", "rejected"];
+export const RESUMES: Resume[] = ["ats", "designed"];
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_ROWS = 1000;
@@ -47,6 +53,7 @@ export function cleanApplications(input: unknown): Application[] | null {
       date,
       contact: text(r.contact),
       status,
+      resume: RESUMES.find((v) => v === r.resume),
       updated: DATE.test(updated) ? updated : date,
     });
   }

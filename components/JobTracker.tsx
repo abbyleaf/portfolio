@@ -9,7 +9,14 @@ import {
   unlockTracker,
   type UnlockState,
 } from "@/app/jobtracker/actions";
-import { STATUSES, cleanApplications, type Application, type Status } from "@/lib/tracker-types";
+import {
+  RESUMES,
+  STATUSES,
+  cleanApplications,
+  type Application,
+  type Resume,
+  type Status,
+} from "@/lib/tracker-types";
 
 const STALE_DAYS = 7;
 const LABEL: Record<Status, string> = {
@@ -17,6 +24,10 @@ const LABEL: Record<Status, string> = {
   interviewing: "Interviewing",
   offer: "Offer",
   rejected: "Rejected",
+};
+const RESUME_LABEL: Record<Resume, string> = {
+  ats: "ATS",
+  designed: "Designed",
 };
 const STATUS_STYLE: Record<Status, string> = {
   applied: "bg-surface-light-accent-cool text-text-info",
@@ -94,6 +105,8 @@ type FormState = {
   date: string;
   contact: string;
   status: Status;
+  /** Empty until one is picked. */
+  resume: Resume | "";
 };
 const emptyForm = (): FormState => ({
   company: "",
@@ -101,6 +114,7 @@ const emptyForm = (): FormState => ({
   date: "",
   contact: "",
   status: "applied",
+  resume: "",
 });
 
 type Phase = "loading" | "locked" | "ready" | "error";
@@ -244,6 +258,7 @@ export function JobTracker() {
       date: form.date,
       contact: form.contact.trim(),
       status: form.status,
+      resume: form.resume || undefined,
     };
     if (!data.company || !data.title || !data.date) return;
     if (editingId) {
@@ -260,7 +275,7 @@ export function JobTracker() {
 
   function startEdit(a: Application) {
     setEditingId(a.id);
-    setForm({ company: a.company, title: a.title, date: a.date, contact: a.contact, status: a.status });
+    setForm({ company: a.company, title: a.title, date: a.date, contact: a.contact, status: a.status, resume: a.resume ?? "" });
     document.getElementById("tracker-company")?.focus();
   }
 
@@ -382,6 +397,23 @@ export function JobTracker() {
             </select>
           </SelectBox>
         </label>
+        <label className={fieldLabel}>
+          <span className={fieldLabelText}>Resume sent</span>
+          <SelectBox>
+            <select
+              className={`${field} appearance-none pr-item-32`}
+              value={form.resume}
+              onChange={(e) => setForm({ ...form, resume: e.target.value as Resume | "" })}
+            >
+              <option value="">Not set</option>
+              {RESUMES.map((v) => (
+                <option key={v} value={v}>
+                  {RESUME_LABEL[v]}
+                </option>
+              ))}
+            </select>
+          </SelectBox>
+        </label>
         <div className="flex gap-item-8">
           <button type="submit" className={solidButton}>
             {editingId ? "Save changes" : "Add role"}
@@ -422,7 +454,7 @@ export function JobTracker() {
           <table className="w-full min-w-width-780 border-collapse text-left">
             <thead>
               <tr className="border-b-(length:--stroke-hairline) border-border-strong">
-                {["Company", "Role", "Applied", "Contact", "Status", "Last update", ""].map(
+                {["Company", "Role", "Applied", "Contact", "Resume", "Status", "Last update", ""].map(
                   (h, i) => (
                     <th
                       key={i}
@@ -452,6 +484,9 @@ export function JobTracker() {
                     </td>
                     <td className="px-item-16 py-item-12 font-sans text-paragraph-md text-text-body">
                       {a.contact || "—"}
+                    </td>
+                    <td className="px-item-16 py-item-12 font-sans text-paragraph-md text-text-body">
+                      {a.resume ? RESUME_LABEL[a.resume] : "—"}
                     </td>
                     <td className="px-item-16 py-item-12">
                       <SelectBox className="inline-block">
