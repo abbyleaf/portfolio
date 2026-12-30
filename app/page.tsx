@@ -26,9 +26,6 @@ export default function Home() {
           <div className="mx-auto flex w-full max-w-width-1200 flex-col gap-item-80 max-md:gap-item-40">
             <div className="flex flex-col gap-item-56">
               <div className="flex min-h-item-47 flex-wrap items-center gap-item-14">
-                <Badge tone="neutral" tilt="left" status>
-                  Open to work
-                </Badge>
                 <Badge tone="warm" tilt="right" star>
                   Hello from Singapore
                 </Badge>
