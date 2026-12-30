@@ -27,7 +27,7 @@ export default function Home() {
                 id="hero-title"
                 className="flex flex-col items-start gap-item-8 font-heading font-wonk text-heading-fraunces-hero text-text-primary"
               >
-                <span className="flex flex-wrap items-baseline gap-item-12">
+                <span className="flex flex-wrap items-baseline gap-item-12 font-sans">
                   I bring
                   <em className="not-italic text-text-accent-cool">clarity</em>
                   to
