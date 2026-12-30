@@ -5,7 +5,6 @@ import { PageFrame } from "@/components/PageFrame";
 import { PortraitPolaroid } from "@/components/PortraitPolaroid";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
-import { howIWork } from "@/content/home";
 import {
   experience,
   personalInterests,
@@ -125,13 +124,6 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
-
-      <Marquee
-        items={howIWork}
-        label="How I work"
-        direction="right"
-        tone="warm"
-      />
 
       <section
         aria-labelledby="skills-title"
