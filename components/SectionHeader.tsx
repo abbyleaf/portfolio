@@ -1,7 +1,8 @@
 type SectionHeaderProps = {
   marker: string;
   title: string;
-  subtitle: string;
+  /** The italic coloured second line. Used once, in the hero; other headings leave it out. */
+  subtitle?: string;
   tone?: "cool" | "warm" | "pink";
   titleId?: string;
   /** The page title on a page with no other h1; every other header stays an h2. */
@@ -25,17 +26,19 @@ export function SectionHeader({
         <span className="font-sans text-heading-inter-xl text-text-primary">
           {title}
         </span>
-        <span
-          className={`font-heading font-wonk text-heading-fraunces-italic-xl italic ${
-            tone === "warm"
-              ? "text-text-accent-warm"
-              : tone === "pink"
-                ? "text-red-500" /* red-400 is under 3:1; red-500 is 3.4:1 on canvas */
-                : "text-text-accent-cool"
-          }`}
-        >
-          {subtitle}
-        </span>
+        {subtitle && (
+          <span
+            className={`font-heading font-wonk text-heading-fraunces-italic-xl italic ${
+              tone === "warm"
+                ? "text-text-accent-warm"
+                : tone === "pink"
+                  ? "text-red-500" /* red-400 is under 3:1; red-500 is 3.4:1 on canvas */
+                  : "text-text-accent-cool"
+            }`}
+          >
+            {subtitle}
+          </span>
+        )}
       </Heading>
     </div>
   );

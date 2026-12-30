@@ -95,9 +95,7 @@ export default function Home() {
           <div className="w-full max-w-width-1200 max-xl:px-item-40 max-md:px-item-24">
             <SectionHeader
               marker="§03 · Testimonials"
-              title="What others say"
-              subtitle="From past teammates"
-              tone="warm"
+              title="What past teammates say"
               titleId="testimonials-title"
             />
             <hr className="my-item-40 border-0 border-t-(length:--stroke-hairline) border-border-subtle" />

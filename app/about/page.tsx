@@ -97,9 +97,7 @@ export default function AboutPage() {
             <SectionHeader
               titleId="experience-title"
               marker="Experience"
-              title="Nine years,"
-              subtitle="two companies."
-              tone="pink"
+              title="Nine years, two companies"
             />
           </div>
           <ol className="flex min-w-0 flex-1 flex-col">
