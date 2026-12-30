@@ -23,17 +23,13 @@ export default function Home() {
       >
         <div className="mx-auto flex w-full max-w-width-1200 flex-col gap-item-80 max-md:gap-item-40">
           <div className="flex flex-col gap-item-56">
-            <h1
-              id="hero-title"
-              className="flex flex-col items-start gap-item-8 font-heading font-wonk text-heading-fraunces-hero text-text-primary"
-            >
-              <span className="flex flex-wrap items-baseline gap-item-12 font-sans">
-                I bring
-                <em className="not-italic text-text-accent-cool">clarity</em>
-                to
-              </span>
-              <em className="not-italic">{heroPhrase}</em>
-            </h1>
+            <SectionHeader
+              marker="§01 · Intro"
+              title="I bring clarity to"
+              subtitle={heroPhrase}
+              titleId="hero-title"
+              as="h1"
+            />
           </div>
           <div className="flex items-start gap-item-56 max-md:flex-col">
             <p className="max-w-width-580 flex-1 font-sans text-paragraph-md text-text-body">
