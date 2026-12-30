@@ -1,14 +1,13 @@
 import { Marquee } from "@/components/Marquee";
 import { CaseStudyList } from "@/components/CaseStudyList";
 import { PageFrame } from "@/components/PageFrame";
-import { RotatingPhrase } from "@/components/RotatingPhrase";
 import { SectionHeader } from "@/components/SectionHeader";
 import { TestimonialMarquee } from "@/components/TestimonialMarquee";
 import {
   caseStudies,
   currently,
   designStrengths,
-  heroPhrases,
+  heroPhrase,
   howIWork,
   testimonials,
 } from "@/content/home";
@@ -33,10 +32,9 @@ export default function Home() {
                   <em className="not-italic text-text-accent-cool">clarity</em>
                   to
                 </span>
-                <RotatingPhrase
-                  phrases={heroPhrases}
-                  className="border-(length:--stroke-sticker) border-border-strong bg-surface-raised px-item-17 py-px shadow-sticker max-lg:leading-display-tight"
-                />
+                <em className="border-(length:--stroke-sticker) border-border-strong bg-surface-raised px-item-17 py-px not-italic shadow-sticker max-lg:leading-display-tight">
+                  {heroPhrase}
+                </em>
               </h1>
             </div>
             <div className="flex items-start gap-item-56 max-md:flex-col">
