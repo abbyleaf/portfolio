@@ -7,6 +7,8 @@ type SectionHeaderProps = {
   titleId?: string;
   /** The page title on a page with no other h1; every other header stays an h2. */
   as?: "h1" | "h2";
+  /** "hero" is the large size used for the Home page heading. */
+  size?: "default" | "hero";
 };
 
 export function SectionHeader({
@@ -16,6 +18,7 @@ export function SectionHeader({
   tone = "cool",
   titleId,
   as: Heading = "h2",
+  size = "default",
 }: SectionHeaderProps) {
   return (
     <div className="flex flex-col gap-item-18">
@@ -23,12 +26,14 @@ export function SectionHeader({
         {marker}
       </p>
       <Heading id={titleId} className="flex flex-col">
-        <span className="font-sans text-heading-inter-xl text-text-primary">
+        <span
+          className={`font-sans ${size === "hero" ? "text-heading-inter-hero" : "text-heading-inter-xl"} text-text-primary`}
+        >
           {title}
         </span>
         {subtitle && (
           <span
-            className={`font-heading font-wonk text-heading-fraunces-italic-xl italic ${
+            className={`font-heading font-wonk ${size === "hero" ? "text-heading-fraunces-italic-hero" : "text-heading-fraunces-italic-xl"} italic ${
               tone === "warm"
                 ? "text-text-accent-warm"
                 : tone === "pink"

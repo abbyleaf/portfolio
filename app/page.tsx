@@ -29,6 +29,7 @@ export default function Home() {
               subtitle={heroPhrase}
               titleId="hero-title"
               as="h1"
+              size="hero"
             />
           </div>
           <div className="flex items-start gap-item-56 max-md:flex-col">
