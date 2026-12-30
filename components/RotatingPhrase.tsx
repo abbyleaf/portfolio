@@ -68,7 +68,7 @@ export function RotatingPhrase({ phrases, className }: RotatingPhraseProps) {
   }, [animate, phase, length, index, phrases]);
 
   return (
-    <em className={`not-italic ${className ?? ""}`}>
+    <em className={className}>
       {/* Screen readers get every phrase once instead of each keystroke. */}
       <span className="sr-only">{phrases.join(", ")}</span>
       <span aria-hidden="true">

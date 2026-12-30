@@ -209,16 +209,10 @@
   --text-heading-inter-xl: 2.5rem;
   --text-heading-inter-xl--line-height: 1.21;
   --text-heading-inter-xl--font-weight: 600;
-  --text-heading-inter-hero: 4rem;
-  --text-heading-inter-hero--line-height: 1.234;
-  --text-heading-inter-hero--font-weight: 600;
 
   --text-heading-fraunces-italic-xl: 2.875rem;
   --text-heading-fraunces-italic-xl--line-height: 1.2326;
   --text-heading-fraunces-italic-xl--font-weight: 400;
-  --text-heading-fraunces-italic-hero: 4rem;
-  --text-heading-fraunces-italic-hero--line-height: 1.234;
-  --text-heading-fraunces-italic-hero--font-weight: 400;
 
   --text-heading-inter-lg: 1.5rem;
   --text-heading-inter-lg--line-height: 1.2;
@@ -508,8 +502,6 @@ input:focus-visible {
 @media (max-width: 63.99rem) {
   :root {
     --text-heading-fraunces-hero: 3rem;
-    --text-heading-inter-hero: 3rem;
-    --text-heading-fraunces-italic-hero: 3rem;
     --text-heading-fraunces-xxl: 2.75rem;
     --text-heading-fraunces-name: 3.5rem;
     --text-heading-inter-section: 2rem;
@@ -521,8 +513,6 @@ input:focus-visible {
 @media (max-width: 47.99rem) {
   :root {
     --text-heading-fraunces-hero: 2.5rem;
-    --text-heading-inter-hero: 2.5rem;
-    --text-heading-fraunces-italic-hero: 2.5rem;
     --text-heading-fraunces-xxl: 2.25rem;
     --text-heading-fraunces-name: 2.75rem;
     --text-heading-fraunces-italic-md: 1.5rem;

@@ -1,11 +1,3 @@
-/** The phrase shown in the hero. */
-export const heroPhrase = "complex product rules";
-
-/**
- * Archived: the three phrases the hero used to type out one after another.
- * To bring the animation back, render <RotatingPhrase phrases={heroPhrases} /> in app/page.tsx
- * in place of the static phrase (components/RotatingPhrase.tsx is kept for this).
- */
 export const heroPhrases = [
   "loosely defined problems",
   "everyday workflows",
