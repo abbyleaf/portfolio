@@ -77,7 +77,6 @@ export default function Home() {
             <SectionHeader
               marker="§02 · Selected work"
               title="Case studies"
-              subtitle="A closer look at my work."
               titleId="work-title"
             />
             <CaseStudyList studies={caseStudies} />
