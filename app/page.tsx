@@ -1,4 +1,3 @@
-import { Marquee } from "@/components/Marquee";
 import { CaseStudyList } from "@/components/CaseStudyList";
 import { PageFrame } from "@/components/PageFrame";
 import { RotatingPhrase } from "@/components/RotatingPhrase";
@@ -7,9 +6,7 @@ import { TestimonialMarquee } from "@/components/TestimonialMarquee";
 import {
   caseStudies,
   currently,
-  designStrengths,
   heroPhrases,
-  howIWork,
   testimonials,
 } from "@/content/home";
 
@@ -65,7 +62,6 @@ export default function Home() {
           </div>
         </section>
 
-        <Marquee items={designStrengths} label="Design strengths" />
 
         <section
           id="work"
@@ -83,7 +79,6 @@ export default function Home() {
           </div>
         </section>
 
-        <Marquee items={howIWork} label="How I work" direction="right" />
 
         <section
           id="testimonials"
