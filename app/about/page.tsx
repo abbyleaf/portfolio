@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Marquee } from "@/components/Marquee";
 import { PageFrame } from "@/components/PageFrame";
@@ -33,14 +32,6 @@ export default function AboutPage() {
       >
         <div className="mx-auto flex w-full max-w-width-1200 items-start gap-item-80 max-lg:flex-col max-lg:gap-item-40">
           <div className={`flex flex-col gap-item-16 ${sideColumn}`}>
-            <div className="flex flex-wrap items-center gap-item-12">
-              <Badge tone="neutral" tilt="left" status>
-                Open to work
-              </Badge>
-              <Badge tone="warm" tilt="right" star>
-                Singapore
-              </Badge>
-            </div>
             <div className="my-item-12 max-lg:mx-item-12">
               <PortraitPolaroid
                 src="/images/about/abigail-portrait.webp"
