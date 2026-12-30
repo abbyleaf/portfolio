@@ -143,9 +143,7 @@ export default function AboutPage() {
             <SectionHeader
               titleId="skills-title"
               marker="Skills"
-              title="What I bring"
-              subtitle="to the table"
-              tone="pink"
+              title="What I bring to the table"
             />
           </div>
           <div className="grid min-w-0 flex-1 grid-cols-2 gap-item-36 max-md:grid-cols-1">
