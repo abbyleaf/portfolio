@@ -30,7 +30,7 @@ export default function Home() {
               >
                 <span className="flex flex-wrap items-baseline gap-item-12">
                   I bring
-                  <em className="text-text-accent-cool">clarity</em>
+                  <em className="not-italic text-text-accent-cool">clarity</em>
                   to
                 </span>
                 <RotatingPhrase
