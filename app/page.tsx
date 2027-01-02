@@ -1,4 +1,3 @@
-import { Marquee } from "@/components/Marquee";
 import { CaseStudyList } from "@/components/CaseStudyList";
 import { PageFrame } from "@/components/PageFrame";
 import { RotatingPhrase } from "@/components/RotatingPhrase";
@@ -7,9 +6,7 @@ import { TestimonialMarquee } from "@/components/TestimonialMarquee";
 import {
   caseStudies,
   currently,
-  designStrengths,
   heroPhrases,
-  howIWork,
   testimonials,
 } from "@/content/home";
 
@@ -65,7 +62,6 @@ export default function Home() {
           </div>
         </section>
 
-        <Marquee items={designStrengths} label="Design strengths" />
 
         <section
           id="work"
@@ -77,14 +73,12 @@ export default function Home() {
             <SectionHeader
               marker="§02 · Selected work"
               title="Case studies"
-              subtitle="A closer look at my work."
               titleId="work-title"
             />
             <CaseStudyList studies={caseStudies} />
           </div>
         </section>
 
-        <Marquee items={howIWork} label="How I work" direction="right" />
 
         <section
           id="testimonials"
@@ -95,9 +89,7 @@ export default function Home() {
           <div className="w-full max-w-width-1200 max-xl:px-item-40 max-md:px-item-24">
             <SectionHeader
               marker="§03 · Testimonials"
-              title="What others say"
-              subtitle="From past teammates"
-              tone="warm"
+              title="What past teammates say"
               titleId="testimonials-title"
             />
             <hr className="my-item-40 border-0 border-t-(length:--stroke-hairline) border-border-subtle" />

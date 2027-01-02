@@ -5,7 +5,6 @@ import { PageFrame } from "@/components/PageFrame";
 import { PortraitPolaroid } from "@/components/PortraitPolaroid";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tag } from "@/components/Tag";
-import { howIWork } from "@/content/home";
 import {
   experience,
   personalInterests,
@@ -97,9 +96,7 @@ export default function AboutPage() {
             <SectionHeader
               titleId="experience-title"
               marker="Experience"
-              title="Nine years,"
-              subtitle="two companies."
-              tone="pink"
+              title="Nine years, two companies"
             />
           </div>
           <ol className="flex min-w-0 flex-1 flex-col">
@@ -128,13 +125,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Marquee
-        items={howIWork}
-        label="How I work"
-        direction="right"
-        tone="warm"
-      />
-
       <section
         aria-labelledby="skills-title"
         data-ruler-section="Skills"
@@ -145,9 +135,7 @@ export default function AboutPage() {
             <SectionHeader
               titleId="skills-title"
               marker="Skills"
-              title="What I bring"
-              subtitle="to the table"
-              tone="pink"
+              title="What I bring to the table"
             />
           </div>
           <div className="grid min-w-0 flex-1 grid-cols-2 gap-item-36 max-md:grid-cols-1">
