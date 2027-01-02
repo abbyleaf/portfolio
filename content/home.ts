@@ -90,7 +90,7 @@ export const caseStudies: CaseStudySummary[] = [
     title: "Giving planners control over automated routes",
     shortTitle: "Manual route planning",
     summary:
-      "Designed manual planning and violation review features that gave transport planners control over automated routes. Shipped as part of a logistics platform supporting 30+ planners and a median of 11,000 orders daily.",
+      "Designed manual planning and violation review features that gave transport planners control over automated routes. Shipped as part of a logistics platform supporting 50+ planners and a median of 11,000 orders daily.",
     tags: [
       "Product Thinking",
       "User Research",
